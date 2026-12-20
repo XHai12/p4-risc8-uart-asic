@@ -1,0 +1,58 @@
+Startpoint: _2153_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _2170_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _2153_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.39    0.39 v _2153_/Q (sky130_fd_sc_hd__dfstp_2)
+   0.00    0.39 v _2170_/D (sky130_fd_sc_hd__dfstp_2)
+           0.39   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.40    0.40   clock uncertainty
+   0.00    0.40   clock reconvergence pessimism
+           0.40 ^ _2170_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.02    0.42   library hold time
+           0.42   data required time
+---------------------------------------------------------
+           0.42   data required time
+          -0.39   data arrival time
+---------------------------------------------------------
+          -0.03   slack (VIOLATED)
+
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _1995_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   1.00    1.00 ^ input external delay
+   1.96    2.96 ^ rst_n (in)
+   0.00    2.96 ^ _1995_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+           2.96   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.40    0.40   clock uncertainty
+   0.00    0.40   clock reconvergence pessimism
+           0.40 ^ _1995_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   1.10    1.50   library removal time
+           1.50   data required time
+---------------------------------------------------------
+           1.50   data required time
+          -2.96   data arrival time
+---------------------------------------------------------
+           1.46   slack (MET)
+
+
+worst slack max 1.31
+worst slack min -0.03

@@ -1,0 +1,6 @@
+*:Zone.Identifier
+*.zip
+runs/P4_HOLD_040/*
+!runs/P4_HOLD_040/final/
+runs/P4_HOLD_040_GRT20/*
+!runs/P4_HOLD_040_GRT20/final/
